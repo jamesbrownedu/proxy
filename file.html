@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gatekeep</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      color: #ffffff;
+    }
+
+    .login {
+      background: #141414;
+      padding: 32px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #0e0e0e;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #c9a24d;
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #c9a24d;
+      color: #111;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .error {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #e05a5a;
+      display: none;
+    }
+
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login" id="loginBox">
+    <h1>Restricted Access</h1>
+    <p>Enter password to continue</p>
+
+    <input id="password" type="password" placeholder="Password" autocomplete="off">
+
+    <button id="unlockBtn">Unlock</button>
+
+    <div class="error" id="errorMsg">Incorrect password</div>
+  </div>
+
+  <iframe
+    id="content"
+    src="https://tools.math.com.de/library.html/"
+  ></iframe>
+
+  <script>
+    const PASSWORD = "kingjames22";
+
+    document.getElementById("unlockBtn").onclick = unlock;
+    document.getElementById("password").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlock();
+    });
+
+    function unlock() {
+      const input = document.getElementById("password").value;
+      const error = document.getElementById("errorMsg");
+
+      if (input === PASSWORD) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("content").style.display = "block";
+      } else {
+        error.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
